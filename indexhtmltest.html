@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English with Elvina</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#f6f9ff;
+color:#0f172a;
+overflow-x:hidden;
+}
+
+/* BACKGROUND */
+.bg{
+position: fixed;
+inset: 0;
+z-index: -2;
+background: radial-gradient(circle at top, #b7d8ff, #d8d4f6) 40%, #b5d6ff;
+}
+
+.blob{
+position:absolute;
+width:380px;
+height:380px;
+filter:blur(100px);
+opacity:0.28;
+border-radius:50%;
+animation: float 10s ease-in-out infinite;
+}
+
+.blob1{background:#60a5fa;top:-120px;left:-120px;}
+.blob2{background:#a78bfa;bottom:-120px;right:-120px;}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(25px);}
+}
+
+/* NAV */
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:10px 0;
+background:rgba(255,255,255,0.65);
+backdrop-filter:blur(12px);
+border-bottom:1px solid rgba(0,0,0,0.05);
+z-index:1000;
+}
+
+.nav-inner{
+width:90%;
+max-width:1000px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:18px;
+font-weight:800;
+color:#2563eb;
+}
+
+/* HERO (КОМПАКТНЫЙ) */
+.hero{
+min-height:78vh;
+display: black;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:80px 16px 30px;
+color:#000000;
+}
+
+.hero h1{
+font-size:48px;
+margin-bottom:8px;
+position: relative;
+top: 150px;
+
+opacity: 0;
+transition: translateY(20px);
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.text.show {
+    opacity: 1;
+}
+
+.hero p{
+font-size:16px;
+color:#475569;
+max-width:580px;
+margin:auto;
+margin-bottom:14px;
+position: relative;
+top: 150px;
+opacity: 0;
+transition: 1,5s ease;
+}
+
+.text.show {
+    opacity: 1;
+}
+
+.btn{
+  background: #6c5ce7;
+  color: #ffffff;
+  border: none;
+  padding: 14px 27px;
+  font-size: 16px;
+  border-radius: 13px;
+  box-shadow: -1px 1px 40px rgba(102, 126, 234, 1.00);
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+  position: relative;
+  top: 200px;
+  opacity: 0;
+  transition: 1,5s ease;
+}
+.text.show {
+    opacity: 1;
+}
+.btn:hover {
+  background: #000000;
+  transform: translateY(-2px);
+  box-shadow: -1px 7px 46px rgba(102, 126, 234, 1.00);
+}
+
+@keyframes glow {
+    0% {
+
+        box-shadow: 0 0 5px rgba(108, 92, 231, 0,4);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(108, 92, 231, 0,9);
+    }
+    100% {
+        box-shadow: 0 0 5px rgba(108, 92, 231, 0,4);
+    }
+}
+
+/* SECTIONS (МИНИМАЛЬНЫЕ ОТСТУПЫ) */
+section{
+padding:45px 0;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+h2{
+text-align:center;
+font-size:30px;
+margin-bottom:14px;
+opacity: 0;
+transition: 1,5 ease;
+position: relative;
+top: auto;
+}
+
+.text.show {
+    opacity: 1;
+}
+
+/* BLOCK */
+.block{
+background:white;
+padding:18px;
+border-radius:16px;
+box-shadow:0 8px 20px rgba(0,0,0,0.06);
+text-align:center;
+line-height:1.55;
+opacity: 0;
+transition: 1.5s ease;
+-webkit-box-shadow:0px 0px 104px 9px rgba(82,6,204,0.5);
+-moz-box-shadow: 0px 0px 104px 9px rgba(82,6,204,0.5);
+box-shadow: 0px 0px 104px 9px rgba(82,6,204,0.5);
+
+}
+
+.text.show {
+    opacity: 1;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(3 ,1fr);
+gap:20px;
+justify-items: center;
+}
+
+/* CARD */
+.card{
+max-width: 220px;
+margin: auto;
+background: white;
+padding: 18px;
+border-radius: 14px;
+box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+text-align: center;
+font-weight: 600;
+width: 100%;
+-webkit-box-shadow:0px 0px 104px 9px rgba(82,6,204,0.5);
+-moz-box-shadow: 0px 0px 104px 9px rgba(82,6,204,0.5);
+box-shadow: 0px 0px 104px 9px rgba(82,6,204,0.5);
+
+opacity: 0;
+transform: translateY(30px);
+transition: opacity .7s ease, transform .7s ease;
+}
+
+#card {
+    position: relative;
+    left: 408px;
+}
+
+#lang {
+    position: relative;
+    left: 100px;
+}
+
+
+
+/* CTA */
+.cta{
+background:white;
+padding:18px;
+border-radius:16px;
+box-shadow:0 8px 20px rgba(0,0,0,0.06);
+text-align:center;
+-webkit-box-shadow:0px 0px 104px 9px rgba(82,6,204,0.5);
+-moz-box-shadow: 0px 0px 104px 9px rgba(82,6,204,0.5);
+box-shadow: 0px 0px 104px 9px rgba(82,6,204,0.5);
+}
+
+/* SHOW */
+.show{
+opacity:1 !important;
+animation: flating 4s ease-in-out infinite;
+}
+
+@keyframes floating{
+    0%{
+        transform: translateY(0);
+    }
+    50%{
+        transform: translateY(-8px);
+    }
+    100%{
+        transform: translateY(0);
+    }
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:18px;
+background:#0f172a;
+color:white;
+margin-top:30px;
+}
+
+@media (max-width:768px){
+
+.hero{
+min-height: auto;
+padding: 90px 15px 30px;
+}
+
+.hero h1{
+font-size: 34px;
+position: relative;
+top: 5px;
+opacity: 0;
+transform: translateY(20px);
+transition: all .7s ease;
+}
+
+.hero h1 {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero p{
+font-size: 15px;
+position: relative;
+top: 15px;
+opacity: 1;
+transition: translateY(20px);
+}
+
+.hero p {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+section{
+padding: 30px 0;
+}
+
+h2{
+font-size: 24px;
+opacity: 1;
+transition: translateY(20px);
+}
+
+
+.grid{
+grid-template-columns: 1fr;
+}
+
+.card{
+max-width: 100%;
+opacity: 0;
+transform: translateY(20px);
+transition: all .7 ease;
+}
+
+#card {
+    position: relative;
+    left: auto;
+}
+
+#lang {
+    position: relative;
+    left: auto;
+}
+
+.card {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.logo{
+font-size: 16px;
+}
+
+.btn{
+width: 100%;
+max-width: 250px;
+position: relative;
+top: 30px;
+opacity: 0;
+transition: translateY(20px);
+}
+
+.btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.block {
+    opacity: 1;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+</div>
+
+<nav>
+<div class="nav-inner">
+<div class="logo">English with Elvina</div>
+</div>
+</nav>
+
+<section class="hero">
+
+<div class="hero-content">
+<h1 id="Text">Английский c Эльвиной</h1>
+<p id="hero.p">Разговорный английский без страха и зубрёжки</p>
+<a class="btn" id="btn" href="#cta">Записаться</a>
+</div>
+</section>
+
+<section>
+<div class="container">
+<h2 id="h2">Почему не получается</h2>
+<div class="block" id="block1">
+Ты учишь правила, но не говоришь.
+Мы переводим знания в реальную речь через практику.
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<h2 id="h22">Результат</h2>
+
+<div class="grid">
+<div class="card">Говоришь уверенно</div>
+<div class="card">Понимаешь речь</div>
+<div class="card">Нет страха ошибок</div>
+<div class="card" id="card">Реальный разговорный уровень</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<h2 id="h222">О преподавателе</h2>
+<div class="block" id="block.show">
+Эльвина - 6+ лет опыта.
+Фокус на практике, а не на теории.
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="grid">
+<h2>Образование</h2>
+
+<div class="grid">
+<div class="card">
+🎓Высшее образование
+</div>
+
+<div class="card" id="lang">
+📚 Лингвистика
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+
+<section id="cta">
+<div class="container">
+<h2>Запись</h2>
+<div class="cta">
+Telegram для записи:<br><br>
+<a href="https://t.me/Elvina_Settaeva" style="font-weight:800;font-size:20px;color:#2563eb">
+@Elvina_Settaeva
+</a>
+</div>
+</div>
+</section>
+
+<footer>
+© 2026 English with Elvina
+</footer>
+
+<script>
+setTimeout(() => {
+    document.getElementById('Text').classList.add('show');
+    document.getElementById('btn').classList.add('show');
+    document.getElementById('hero.p').classList.add('show');
+    document.getElementById('h2').classList.add('show');
+    document.getElementById('block1').classList.add('show');
+    document.getElementById('h22').classList.add('show');
+    document.getElementById('h222').classList.add('show');
+    document.getElementById('block.show').classList.add('show');
+}, 500)
+</script>
+
+<script>
+    const cards = document.querySelectorAll(".card")
+    function revealCards(){
+        cards.forEach(card => {
+            const top = card.getBoundingClientRect().top;
+            if (top< window.innerHeight - 100) {
+                card.classList.add("show")
+            
+            }
+        });
+    }
+window.addEventListener("scroll", revealCards);
+revealCards()
+</script>
+
+</body>
+</html>
